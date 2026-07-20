@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tree English - Grade 3 Test</title>
+<style>
+  :root{
+    --orange:#ff8a5c; --orange-dark:#e8672e; --blue:#3b82c4; --green:#3aa655; --red:#e0453c;
+    --bg:#fef8f2; --card:#ffffff; --border:#f0d8c8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif; background:var(--bg); margin:0; color:#333;
+    padding-bottom:60px;
+  }
+  header{
+    background:linear-gradient(135deg,#ff9a62,#ff6f3c); color:#fff; padding:24px 16px; text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+  }
+  header h1{margin:0; font-size:1.6em;}
+  header p{margin:6px 0 0; opacity:.9;}
+  .container{max-width:900px; margin:0 auto; padding:16px;}
+  .card{
+    background:var(--card); border:2px solid var(--border); border-radius:14px; padding:20px;
+    margin-bottom:24px; box-shadow:0 2px 6px rgba(0,0,0,.05);
+  }
+  .part-title{
+    display:inline-block; background:var(--orange); color:#fff; padding:6px 16px; border-radius:8px;
+    font-weight:bold; margin-bottom:10px;
+  }
+  .instruction{
+    background:#f3f3f3; border:1px solid #ddd; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-weight:600;
+  }
+  audio{width:100%; margin-bottom:10px;}
+  .test-img-wrap{position:relative; display:inline-block; max-width:100%; margin-bottom:14px;}
+  .test-img-wrap img{max-width:100%; display:block; border-radius:8px; border:1px solid #eee;}
+  .badge{
+    position:absolute; width:28px; height:28px; background:var(--red); color:#fff; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:.85em;
+    transform:translate(-50%,-50%); box-shadow:0 0 0 2px #fff;
+  }
+  .qrow{margin:10px 0; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .qrow label{min-width:26px; font-weight:bold; color:var(--orange-dark);}
+  .qrow input[type=text]{
+    flex:1; min-width:150px; padding:8px 10px; border:1px solid #ccc; border-radius:6px; font-size:1em;
+  }
+  select{padding:8px 10px; border-radius:6px; border:1px solid #ccc; font-size:1em;}
+  .mc-question{margin:14px 0;}
+  .mc-question p{font-weight:600; margin:6px 0;}
+  .mc-options label{display:inline-flex; align-items:center; gap:6px; margin-right:18px; font-weight:normal;}
+  .reading-text{line-height:1.7; margin-bottom:10px;}
+  .fill-blank{
+    display:inline-block; width:130px; border:none; border-bottom:2px solid var(--orange); text-align:center;
+    font-weight:600; padding:2px 4px; margin:0 2px; font-size:1em; background:transparent;
+  }
+  .result{margin-top:6px; font-weight:bold;}
+  .result.correct{color:var(--green);}
+  .result.wrong{color:var(--red);}
+  .wordbank{
+    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;
+  }
+  .wordbank span{
+    border:1px dashed var(--orange); border-radius:20px; padding:5px 14px; font-weight:600; color:var(--orange-dark);
+  }
+  .submit-bar{
+    text-align:center; margin:30px 0;
+  }
+  .btn{
+    background:var(--orange); color:#fff; border:none; padding:14px 40px; font-size:1.1em; font-weight:bold;
+    border-radius:30px; cursor:pointer; box-shadow:0 4px 10px rgba(232,103,46,.4);
+  }
+  .btn:hover{background:var(--orange-dark);}
+  #scoreBox{
+    display:none; text-align:center; font-size:1.3em; font-weight:bold; padding:20px; border-radius:12px;
+    margin:20px 0; background:#fff7ec; border:2px solid var(--orange);
+  }
+  .section-title{
+    text-align:center; font-size:1.4em; color:var(--orange-dark); margin:30px 0 10px; font-weight:800;
+    border-bottom:3px solid var(--orange); padding-bottom:8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌳 TREE ENGLISH</h1>
+  <p>Grade 3 Test - Listening &amp; Reading</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <div class="qrow"><label style="min-width:140px;">Họ tên học sinh:</label> <input type="text" id="studentName" required></div>
+    <div class="qrow"><label style="min-width:140px;">Ngày làm bài:</label> <input type="date" id="testDate"></div>
+    <div class="qrow"><label style="min-width:140px;">SĐT phụ huynh:</label> <input type="tel" id="parentPhone" placeholder="09xxxxxxxx" required></div>
+    <p style="margin:8px 0 0;color:#777;font-size:.9em;">Nghe file ghi âm và làm lần lượt các phần Listening bên dưới, sau đó làm tiếp phần Reading. Bấm <b>Nộp bài</b> ở cuối trang để xem điểm.</p>
+  </div>
+
+  <div class="section-title">🎧 LISTENING</div>
+
+  <div class="card">
+    <audio controls src="audio/recording.mp3"></audio>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="card" id="part1">
+    <div class="part-title">Part 1 (5 questions)</div>
+    <div class="instruction">LISTEN AND WRITE THE CORRECT PERSON IN THE PICTURE.</div>
+    <div class="test-img-wrap">
+      <img src="images/listen_part1.png" alt="Part 1">
+      <div class="badge" style="left:22%; top:32%;">1</div>
+      <div class="badge" style="left:42%; top:27%;">2</div>
+      <div class="badge" style="left:70%; top:52%;">3</div>
+      <div class="badge" style="left:17%; top:82%;">4</div>
+      <div class="badge" style="left:44%; top:82%;">5</div>
+    </div>
+    <p style="font-size:.9em;color:#777;">(1: cạnh cửa ra vào, 2: cạnh đồng hồ, 3: giường màu xanh lá gần Michael, 4: giường trắng góc trái dưới, 5: giường vàng ở giữa dưới)</p>
+    <div id="l1-questions"></div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="card" id="part2">
+    <div class="part-title">Part 2 (5 questions)</div>
+    <div class="instruction">LISTEN AND WRITE. BAND PRACTICE.</div>
+    <div class="test-img-wrap"><img src="images/listen_part2.png" alt="Part 2"></div>
+    <div class="qrow"><label>1.</label> Teacher's Name: Ms <input type="text" id="l2-1"></div>
+    <div class="qrow"><label>2.</label> Where is band practice? Next to the <input type="text" id="l2-2"> room.</div>
+    <div class="qrow"><label>3.</label> Number of students in the band? <input type="text" id="l2-3"></div>
+    <div class="qrow"><label>4.</label> The band meets <input type="text" id="l2-4"> times per month.</div>
+    <div class="qrow"><label>5.</label> Bring instrument and a new <input type="text" id="l2-5">.</div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="card" id="part3">
+    <div class="part-title">Part 3 (5 questions)</div>
+    <div class="instruction">LISTEN AND WRITE A LETTER (A-H) IN EACH BOX.</div>
+    <div class="test-img-wrap"><img src="images/listen_part3.png" alt="Part 3"></div>
+    <div class="qrow"><label>1.</label> scissors <input type="text" maxlength="1" style="max-width:60px" id="l3-1"></div>
+    <div class="qrow"><label>2.</label> letters <input type="text" maxlength="1" style="max-width:60px" id="l3-2"></div>
+    <div class="qrow"><label>3.</label> lunch box <input type="text" maxlength="1" style="max-width:60px" id="l3-3"></div>
+    <div class="qrow"><label>4.</label> keys <input type="text" maxlength="1" style="max-width:60px" id="l3-4"></div>
+    <div class="qrow"><label>5.</label> medicine <input type="text" maxlength="1" style="max-width:60px" id="l3-5"></div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="card" id="part4">
+    <div class="part-title">Part 4 (5 questions)</div>
+    <div class="instruction">LISTEN AND TICK THE BOX.</div>
+    <div class="test-img-wrap"><img src="images/listen_part4.png" alt="Part 4"></div>
+    <div id="l4-questions"></div>
+  </div>
+
+  <!-- PART 5 -->
+  <div class="card" id="part5">
+    <div class="part-title">Part 5 (5 questions)</div>
+    <div class="instruction">LISTEN AND COLOUR AND WRITE.</div>
+    <div class="test-img-wrap"><img src="images/listen_part5.png" alt="Part 5"></div>
+    <div class="qrow"><label>1.</label> Biển tên trường (chữ) <input type="text" id="l5-1" placeholder="viết từ"></div>
+    <div class="qrow"><label>2.</label> Cô giáo đang vỗ tay (màu) <input type="text" id="l5-2" placeholder="tên màu"></div>
+    <div class="qrow"><label>3.</label> Mũ bạn nam đang chạy (màu) <input type="text" id="l5-3" placeholder="tên màu"></div>
+    <div class="qrow"><label>4.</label> Thùng rác tái chế (chữ) <input type="text" id="l5-4" placeholder="viết từ"></div>
+    <div class="qrow"><label>5.</label> Bộ trống nhạc cụ (màu) <input type="text" id="l5-5" placeholder="tên màu"></div>
+  </div>
+
+  <div class="section-title">📖 READING</div>
+
+  <!-- READING PART 1 -->
+  <div class="card" id="r1">
+    <div class="part-title">Part 1 (5 questions)</div>
+    <div class="instruction">LOOK AND READ. CHOOSE THE CORRECT WORDS AND WRITE THEM ON THE LINES.</div>
+    <div class="wordbank">
+      <span>a dolphin</span><span>stairs</span><span>soup</span><span>wind</span><span>a driver</span><span>a cinema</span><span>Tuesday</span><span>Friday</span>
+    </div>
+    <p><i>Example: This intelligent fish can jump high out of water and lives in the sea. <b>a dolphin</b></i></p>
+    <div class="qrow"><label>1.</label> This is a person whose job is to drive people from one place to another place. <input type="text" id="r1-1"></div>
+    <div class="qrow"><label>2.</label> This food is often served hot or warm and in a bowl. <input type="text" id="r1-2"></div>
+    <div class="qrow"><label>3.</label> People walk on these to go up or down between floors of a building. <input type="text" id="r1-3"></div>
+    <div class="qrow"><label>4.</label> This day of the week is before Wednesday and after Monday. <input type="text" id="r1-4"></div>
+    <div class="qrow"><label>5.</label> Kites need this to fly high in the sky. <input type="text" id="r1-5"></div>
+  </div>
+
+  <!-- READING PART 2 -->
+  <div class="card" id="r2">
+    <div class="part-title">Part 2 (6 questions)</div>
+    <div class="instruction">READ THE TEXT AND CHOOSE THE BEST ANSWER. SALLY AND DAN ARE TALKING TO EACH OTHER.</div>
+    <p><i>Example - Dan: Hello, Sally. Did you have a great weekend? Sally: <b>C. Yes, I did.</b></i></p>
+    <div class="mc-question"><p>1. Dan: What did you do?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="r2-1" value="A"> A. I love that farm</label>
+        <label><input type="radio" name="r2-1" value="B"> B. I went to my uncle's farm</label>
+        <label><input type="radio" name="r2-1" value="C"> C. It's in a field</label>
+      </div></div>
+    <div class="mc-question"><p>2. Dan: Who did you go with?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="r2-2" value="A"> A. My parents.</label>
+        <label><input type="radio" name="r2-2" value="B"> B. We often go there.</label>
+        <label><input type="radio" name="r2-2" value="C"> C. There they are.</label>
+      </div></div>
+    <div class="mc-question"><p>3. Dan: Did you ride a horse there?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="r2-3" value="A"> A. Yes, they did.</label>
+        <label><input type="radio" name="r2-3" value="B"> B. Yes, it did.</label>
+        <label><input type="radio" name="r2-3" value="C"> C. Yes, I did.</label>
+      </div></div>
+    <div class="mc-question"><p>4. Dan: What else did you do there?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="r2-4" value="A"> A. I'd like to do that.</label>
+        <label><input type="radio" name="r2-4" value="B"> B. You can do it.</label>
+        <label><input type="radio" name="r2-4" value="C"> C. I planted some carrots.</label>
+      </div></div>
+    <div class="mc-question"><p>5. Dan: Have you got any pets at home?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="r2-5" value="A"> A. Yes, I have two dogs.</label>
+        <label><input type="radio" name="r2-5" value="B"> B. They are big and brown.</label>
+        <label><input type="radio" name="r2-5" value="C"> C. Yes, they live at the zoo.</label>
+      </div></div>
+    <div class="mc-question"><p>6. Sally: Sorry, but I've got to go now.</p>
+      <div class="mc-options">
+        <label><input type="radio" name="r2-6" value="A"> A. I go to the forest.</label>
+        <label><input type="radio" name="r2-6" value="B"> B. OK, see you.</label>
+        <label><input type="radio" name="r2-6" value="C"> C. Yes, let's go to your home.</label>
+      </div></div>
+  </div>
+
+  <!-- READING PART 3 -->
+  <div class="card" id="r3">
+    <div class="part-title">Part 3 (6 questions)</div>
+    <div class="instruction">READ THE STORY. CHOOSE A WORD FROM THE BOX. WRITE THE CORRECT WORD NEXT TO NUMBERS 1-6.</div>
+    <div class="wordbank">
+      <span>weekend</span><span>cinema</span><span>sandwiches</span><span>village</span><span>message</span><span>river</span><span>buy</span><span>quickly</span><span>dangerous</span>
+    </div>
+    <div class="reading-text">
+      Lily likes hanging out with her friends on the <b>weekend</b>. Going for a picnic, seeing films at the (1)
+      <input type="text" class="fill-blank" id="r3-1"> and going fishing are among their favourite activities. Last Saturday, they decided to go for a picnic by a (2)
+      <input type="text" class="fill-blank" id="r3-2">. While her friends brought a picnic blanket, paper plates, paper bowls, paper cups and fruit, Lily was responsible for bringing the (3)
+      <input type="text" class="fill-blank" id="r3-3">, cheese and bottles of water.<br><br>
+      Whilst on the bus going to the picnic site, Lily suddenly looked inside her shopping bag. She couldn't see any sandwiches in the bag.<br>
+      "Oh, dear! I left all of the sandwiches at home. My mother put them on the table and asked me to put them all in the bag. But I completely forgot!" said Lily.<br>
+      "What should we do now?" asked a friend.<br>
+      "Don't worry! There's a grocery store near the picnic site. We can (4) <input type="text" class="fill-blank" id="r3-4"> some there," said another friend.<br>
+      "Oh! That's a great idea!" one of Lily's friends added. As soon as they got off the bus, Lily and her friends (5)
+      <input type="text" class="fill-blank" id="r3-5"> ran to that store and bought all the sandwiches they needed. All of them had a wonderful time together during their picnic.
+    </div>
+    <div class="qrow"><label>6.</label> Now choose the best name for the story:
+      <select id="r3-6">
+        <option value="">--</option>
+        <option value="A">A. Lily's weekend was fun</option>
+        <option value="B">B. Lily forgot to bring food</option>
+        <option value="C">C. Lily and her friends had a memorable picnic</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- READING PART 4 -->
+  <div class="card" id="r4">
+    <div class="part-title">Part 4 (5 questions) - LIBRARIES</div>
+    <div class="instruction">READ THE TEXT. CHOOSE THE RIGHT WORDS AND WRITE THEM ON THE LINES.</div>
+    <table style="width:100%;text-align:left;margin-bottom:14px;border-collapse:collapse;">
+      <tr style="background:#f7f0ea;"><th>Ex</th><td>an</td><td>a</td><td>the</td></tr>
+      <tr><th>1</th><td>who</td><td>where</td><td>when</td></tr>
+      <tr><th>2</th><td>called</td><td>calls</td><td>calling</td></tr>
+      <tr><th>3</th><td>about</td><td>with</td><td>for</td></tr>
+      <tr><th>4</th><td>this</td><td>another</td><td>any</td></tr>
+      <tr><th>5</th><td>are</td><td>is</td><td>were</td></tr>
+    </table>
+    <div class="reading-text">
+      A library is <b>a</b> room or a building (1) <input type="text" class="fill-blank" id="r4-1"> you can borrow books, comics, newspapers, magazines, DVDs, CDs, and many other documents. However, if a person's room at home has bookshelves with many books, it can also be (2)
+      <input type="text" class="fill-blank" id="r4-2"> a library.<br><br>
+      Those people who work in libraries are called librarians. They are responsible (3)
+      <input type="text" class="fill-blank" id="r4-3"> collecting, managing, and lending library resources such as books, films, and audio files. Many libraries in the world keep very old or rare books that you are not able to find in (4)
+      <input type="text" class="fill-blank" id="r4-4"> bookstores.<br><br>
+      In some public libraries, there are computers that you can use for free. Some of them also have media centres where you can listen to music or watch films. Many public libraries also offer special services for children, such as story hours.<br><br>
+      Nowadays, without going anywhere, you can access many libraries which (5) <input type="text" class="fill-blank" id="r4-5"> called online libraries or digital libraries all over the world, thanks to the internet.
+    </div>
+  </div>
+
+  <!-- READING PART 5 -->
+  <div class="card" id="r5">
+    <div class="part-title">Part 5 (7 questions) - A WONDERFUL WEEKEND</div>
+    <div class="instruction">LOOK AT THE PICTURES AND READ THE STORY. WRITE SOME WORDS TO COMPLETE THE SENTENCES. YOU CAN USE 1, 2 OR 3 WORDS.</div>
+    <p><i>Example: Peter <b>always</b> completes his homework and prepares new lessons carefully. Every day, he spends at least three hours doing his <b>homework</b>.</i></p>
+    <div class="reading-text">
+      Peter is a hard-working student because he always completes his homework and prepares new lessons carefully. Each day, after eating dinner, he spends at least three hours doing his homework.<br><br>
+      Last weekend, Peter wanted to see a film about his favourite pirates. He asked his parents if they could go to see the film at the cinema.<br>
+      "We can go to see the film on Saturday night if you can finish all of your homework before 5:00 PM," said his father.<br>
+      "Yeah! I'll finish my homework before 5:00 PM," Peter said excitedly.<br><br>
+      On Saturday morning, after having breakfast, Peter helped his grandparents water the flowers and plants in the garden. He always does that every Saturday and Sunday. Then, he began to do his homework. Peter started with his maths homework which was very easy for him.<br><br>
+      As Peter is a clever student, he completed all of his homework by 4:00 PM. Therefore, his family went to the shopping centre earlier than expected.<br>
+      "I want to buy something in the supermarket," said his mother.<br>
+      "I want to buy a new fishing rod, too," said his father.<br>
+      So, they all went shopping before going to the cinema. The film was really fascinating and Peter had a wonderful weekend.
+    </div>
+    <div class="qrow"><label>1.</label> Last weekend, Peter wanted to see a film about his favourite <input type="text" id="r5-1"> .</div>
+    <div class="qrow"><label>2.</label> Peter's father said they could go to see the film on <input type="text" id="r5-2"> night if he could finish his homework before 5:00 PM.</div>
+    <div class="qrow"><label>3.</label> On Saturday morning, Peter <input type="text" id="r5-3"> the flowers and plants in the garden.</div>
+    <div class="qrow"><label>4.</label> He always helps his <input type="text" id="r5-4"> to water flowers and plants every Saturday and Sunday.</div>
+    <div class="qrow"><label>5.</label> Maths homework was very <input type="text" id="r5-5"> for Peter.</div>
+    <div class="qrow"><label>6.</label> Because Peter is a <input type="text" id="r5-6"> student, he completed all of his homework by 4:00 PM.</div>
+    <div class="qrow"><label>7.</label> His family went <input type="text" id="r5-7"> before going to the cinema.</div>
+  </div>
+
+  <!-- READING PART 6 -->
+  <div class="card" id="r6">
+    <div class="part-title">Part 6 (6 questions)</div>
+    <div class="instruction">LOOK AND READ AND WRITE.</div>
+    <p><i>Example: The boy who's riding a bicycle wears a green <b>helmet</b>. What is the girl with the pink dress doing? She is <b>buying/ taking/ holding</b> an ice cream.</i></p>
+    <div class="qrow"><label>1.</label> The girl with glasses is <input type="text" id="r6-1"> behind a tree.</div>
+    <div class="qrow"><label>2.</label> The birds are flying <input type="text" id="r6-2"> the pink cloud.</div>
+    <div class="qrow"><label>3.</label> There is a dolphin next to a popcorn <input type="text" id="r6-3">.</div>
+    <div class="qrow"><label>4.</label> Where is the clown? He/She is standing in a green <input type="text" id="r6-4">.</div>
+    <div class="qrow"><label>5.</label> How many cups are on the bench? There are <input type="text" id="r6-5"> cups.</div>
+    <div class="qrow"><label>6.</label> What colour is the woman's coat? It's <input type="text" id="r6-6">.</div>
+  </div>
+
+  <div class="submit-bar">
+    <button class="btn" onclick="checkAll()">✅ Nộp bài</button>
+  </div>
+
+  <div id="scoreBox"></div>
+
+</div>
+
+<script>
+  document.getElementById("testDate").valueAsDate = new Date();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
